@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -eu
+
+APP_BUNDLE=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
+
+if [ "$#" -eq 0 ]; then
+    exec /usr/bin/open "$APP_BUNDLE"
+fi
+
+exec /usr/bin/open -a "$APP_BUNDLE" -- "$@"

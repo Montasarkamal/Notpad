@@ -1,0 +1,98 @@
+[
+  {
+    "id": "html",
+    "name": "HTML",
+    "fileExtensions": ["html", "htm", "xhtml", "shtml"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/HTML",
+    "rules": [
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'", "role": "string"},
+      {"pattern": "</?\\s*[A-Za-z][A-Za-z0-9:_-]*", "role": "tag"},
+      {"pattern": "\\b[A-Za-z_:][A-Za-z0-9_:.-]*(?=\\s*=)", "role": "property"},
+      {"pattern": "\\b\\d+(?:\\.\\d+)?\\b", "role": "number"},
+      {"pattern": "\\b(?:async|await|break|case|catch|class|const|continue|default|else|export|extends|finally|for|from|function|if|import|in|instanceof|let|new|return|switch|this|throw|try|typeof|var|while)\\b", "role": "keyword"},
+      {"pattern": "\\b(?:true|false|null|undefined)\\b", "role": "constant"},
+      {"pattern": "(?m)(?:^|[;{])\\s*[A-Za-z-]+(?=\\s*:)", "role": "property"},
+      {"pattern": "<!--[\\s\\S]*?-->", "role": "comment"}
+    ]
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "fileExtensions": ["css", "scss", "sass", "less"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/CSS",
+    "rules": [
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'", "role": "string"},
+      {"pattern": "\\b\\d+(?:\\.\\d+)?(?:px|em|rem|%|vh|vw|s|ms|deg)?\\b", "role": "number"},
+      {"pattern": "@[A-Za-z-]+", "role": "keyword"},
+      {"pattern": "(?m)(?:^|[;{])\\s*[A-Za-z-]+(?=\\s*:)", "role": "property"},
+      {"pattern": "/\\*[\\s\\S]*?\\*/", "role": "comment"}
+    ]
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript and TypeScript",
+    "fileExtensions": ["js", "mjs", "cjs", "jsx", "ts", "tsx"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/JavaScript",
+    "rules": [
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`", "role": "string"},
+      {"pattern": "\\b\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?n?\\b", "role": "number"},
+      {"pattern": "\\b(?:break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|function|if|import|in|instanceof|interface|let|new|of|return|static|super|switch|this|throw|try|type|typeof|var|void|while|with|yield|async|await)\\b", "role": "keyword"},
+      {"pattern": "\\b(?:true|false|null|undefined|NaN|Infinity)\\b", "role": "constant"},
+      {"pattern": "(?m)//.*$|/\\*[\\s\\S]*?\\*/", "role": "comment"}
+    ]
+  },
+  {
+    "id": "json",
+    "name": "JSON",
+    "fileExtensions": ["json", "jsonc", "ipynb"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/JSON",
+    "rules": [
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"", "role": "string"},
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"(?=\\s*:)", "role": "property"},
+      {"pattern": "-?\\b\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?\\b", "role": "number"},
+      {"pattern": "\\b(?:true|false|null)\\b", "role": "constant"},
+      {"pattern": "(?m)//.*$|/\\*[\\s\\S]*?\\*/", "role": "comment"}
+    ]
+  },
+  {
+    "id": "markdown",
+    "name": "Markdown",
+    "fileExtensions": ["md", "markdown", "mdown", "mkd"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/Markdown",
+    "rules": [
+      {"pattern": "(?m)^#{1,6}\\s+.*$", "role": "heading"},
+      {"pattern": "`{1,3}[^`]+`{1,3}", "role": "string"},
+      {"pattern": "\\[[^\\]]+\\]\\([^\\)]+\\)", "role": "property"},
+      {"pattern": "(?m)^\\s*(?:[-*+] |\\d+\\. )", "role": "keyword"},
+      {"pattern": "(?m)<!--.*?-->", "role": "comment"}
+    ]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "fileExtensions": ["py", "pyw", "pyi", "pyx"],
+    "source": "https://github.com/sublimehq/Packages/tree/master/Python",
+    "rules": [
+      {"pattern": "(?:[rubfRUBF]{0,2})(?:\"\"\"[\\s\\S]*?\"\"\"|'''[\\s\\S]*?'''|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')", "role": "string"},
+      {"pattern": "\\b\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?j?\\b", "role": "number"},
+      {"pattern": "\\b(?:and|as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|match|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b", "role": "keyword"},
+      {"pattern": "\\b(?:True|False|None|NotImplemented|Ellipsis)\\b", "role": "constant"},
+      {"pattern": "@[A-Za-z_][A-Za-z0-9_.]*", "role": "type"},
+      {"pattern": "(?m)#.*$", "role": "comment"}
+    ]
+  },
+  {
+    "id": "swift",
+    "name": "Swift",
+    "fileExtensions": ["swift"],
+    "source": "https://www.swift.org/documentation/",
+    "rules": [
+      {"pattern": "\"(?:\\\\.|[^\"\\\\])*\"", "role": "string"},
+      {"pattern": "\\b\\d+(?:\\.\\d+)?\\b", "role": "number"},
+      {"pattern": "\\b(?:actor|associatedtype|async|await|break|case|catch|class|continue|convenience|default|defer|deinit|do|else|enum|extension|fallthrough|fileprivate|final|for|func|guard|if|import|in|indirect|init|inout|internal|is|isolated|let|nonisolated|open|operator|private|protocol|public|repeat|required|rethrows|return|self|some|static|struct|subscript|super|switch|throw|throws|try|typealias|var|where|while)\\b", "role": "keyword"},
+      {"pattern": "\\b(?:true|false|nil|Self)\\b", "role": "constant"},
+      {"pattern": "@[A-Za-z_][A-Za-z0-9_]*", "role": "type"},
+      {"pattern": "(?m)//.*$|/\\*[\\s\\S]*?\\*/", "role": "comment"}
+    ]
+  }
+]
